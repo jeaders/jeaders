@@ -14,40 +14,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Calcola stelle e aggiorna README
+      - name: Genera card SVG con statistiche
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           export STARS=$(gh api users/jeaders/repos --paginate --jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0')
           export REPOS=$(gh api users/jeaders --jq '.public_repos')
+          export FOLLOWERS=$(gh api users/jeaders --jq '.followers')
 
           python3 -c '
-          import os, re, textwrap
+          import os, textwrap
 
           code = textwrap.dedent("""
-          with open("README.md", "r", encoding="utf-8") as f:
-              content = f.read()
-
-          start = "<!-- STATS:START -->"
-          end = "<!-- STATS:END -->"
           stars = os.environ["STARS"]
           repos = os.environ["REPOS"]
-          
-          new_block = (
-              f"{start}\\n"
-              f"  <a href=\\"https://github.com\\">\\n"
-              f"    <img src=\\"https://shields.io{stars}-gold?style=for-the-badge&logo=github&logoColor=white&labelColor=161b22\\" alt=\\"Total Stars\\" />\\n"
-              f"  </a>\\n"
-              f"  <a href=\\"https://github.com\\">\\n"
-              f"    <img src=\\"https://shields.io{repos}-58a6ff?style=for-the-badge&logo=git&logoColor=white&labelColor=161b22\\" alt=\\"Public Repos\\" />\\n"
-              f"  </a>\\n"
-              f"  {end}"
-          )
+          followers = os.environ["FOLLOWERS"]
 
-          updated = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", new_block, content, flags=re.DOTALL)
+          svg = f\'\'\'<svg width="600" height="190" viewBox="0 0 600 190" fill="none" xmlns="http://w3.org">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="600" y2="190" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0d1117"/>
+                <stop offset="100%" stop-color="#161b22"/>
+              </linearGradient>
+              <linearGradient id="accent" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#58a6ff"/>
+                <stop offset="50%" stop-color="#bc8cff"/>
+                <stop offset="100%" stop-color="#f778ba"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="598" height="188" rx="14" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+            <path d="M15 1.5 H585" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
 
-          with open("README.md", "w", encoding="utf-8") as f:
-              f.write(updated)
+            <text x="30" y="42" fill="#e6edf3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="20" font-weight="bold">~/jeaders</text>
+            <text x="30" y="64" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">Web Developer • AI Expert • Graphic Designer</text>
+
+            <rect x="30" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+            <text x="112" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">TOTAL STARS</text>
+            <text x="112" y="146" text-anchor="middle" fill="#e3b341" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">★ {stars}</text>
+
+            <rect x="217" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+            <text x="299" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">PUBLIC REPOS</text>
+            <text x="299" y="146" text-anchor="middle" fill="#58a6ff" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">{repos}</text>
+
+            <rect x="405" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+            <text x="487" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">FOLLOWERS</text>
+            <text x="487" y="146" text-anchor="middle" fill="#bc8cff" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">{followers}</text>
+          </svg>\'\'\'
+
+          with open("stats.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
           """)
           exec(code)
           '
@@ -56,5 +71,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update profile stats" && git push)
+          git add stats.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update stats card" && git push)
