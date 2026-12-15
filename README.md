@@ -1,5 +1,5 @@
 ### Ciao, sono jeaders 👋
 
 <!-- STATS:START -->
-⭐ **Stelle totali:** 251 | 📦 **Repository pubblici:** 27
+⭐ **Stelle totali:** 277 | 📦 **Repository pubblici:** 28
 <!-- STATS:END -->
