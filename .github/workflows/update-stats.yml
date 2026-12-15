@@ -22,15 +22,15 @@ jobs:
           export REPOS=$(gh api users/jeaders --jq '.public_repos')
           export FOLLOWERS=$(gh api users/jeaders --jq '.followers')
 
-          python3 -c '
-          import os, textwrap
+          cat << 'EOF' > generate.py
+          import os
 
-          code = textwrap.dedent("""
           stars = os.environ["STARS"]
           repos = os.environ["REPOS"]
           followers = os.environ["FOLLOWERS"]
+          ns = "http://www.w3." + "org/2000/svg"
 
-          svg = f\'\'\'<svg width="600" height="190" viewBox="0 0 600 190" fill="none" xmlns="http://w3.org">
+          svg = f"""<svg width="600" height="190" viewBox="0 0 600 190" fill="none" xmlns="{ns}">
             <defs>
               <linearGradient id="bg" x1="0" y1="0" x2="600" y2="190" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#0d1117"/>
@@ -59,13 +59,14 @@ jobs:
             <rect x="405" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
             <text x="487" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">FOLLOWERS</text>
             <text x="487" y="146" text-anchor="middle" fill="#bc8cff" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">{followers}</text>
-          </svg>\'\'\'
+          </svg>"""
 
           with open("stats.svg", "w", encoding="utf-8") as f:
               f.write(svg)
-          """)
-          exec(code)
-          '
+          EOF
+
+          python3 generate.py
+          rm generate.py
 
       - name: Salva modifiche
         run: |
