@@ -35,16 +35,13 @@ jobs:
           
           new_block = (
               f"{start}\\n"
-              f"```json\\n"
-              f"{{\\n"
-              f"  \\"user\\": \\"jeaders\\",\\n"
-              f"  \\"stats\\": {{\\n"
-              f"    \\"total_stars\\": {stars},\\n"
-              f"    \\"public_repos\\": {repos}\\n"
-              f"  }}\\n"
-              f"}}\\n"
-              f"```\\n"
-              f"{end}"
+              f"  <a href=\\"https://github.com\\">\\n"
+              f"    <img src=\\"https://shields.io{stars}-gold?style=for-the-badge&logo=github&logoColor=white&labelColor=161b22\\" alt=\\"Total Stars\\" />\\n"
+              f"  </a>\\n"
+              f"  <a href=\\"https://github.com\\">\\n"
+              f"    <img src=\\"https://shields.io{repos}-58a6ff?style=for-the-badge&logo=git&logoColor=white&labelColor=161b22\\" alt=\\"Public Repos\\" />\\n"
+              f"  </a>\\n"
+              f"  {end}"
           )
 
           updated = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", new_block, content, flags=re.DOTALL)
