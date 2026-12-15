@@ -1,0 +1,44 @@
+name: Aggiorna totale stelle
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calcola stelle e aggiorna README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STARS=$(gh api users/jeaders/repos --paginate --jq '[.[].stargazers_count] | add // 0')
+          REPOS=$(gh api users/jeaders --jq '.public_repos')
+
+          python3 -c "
+          import re
+          with open('README.md', 'r', encoding='utf-8') as f:
+              content = f.read()
+
+          start = '<!-- STATS:START -->'
+          end = '<!-- STATS:END -->'
+          new_block = f'{start}\n⭐ **Stelle totali:** $STARS | 📦 **Repository pubblici:** $REPOS\n{end}'
+
+          updated = re.sub(f'{re.escape(start)}.*?{re.escape(end)}', new_block, content, flags=re.DOTALL)
+
+          with open('README.md', 'w', encoding='utf-8') as f:
+              f.write(updated)
+          "
+
+      - name: Salva modifiche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna statistiche" && git push)
