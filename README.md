@@ -7,10 +7,10 @@
 
   <!-- STATS:START -->
   <a href="https://github.com">
-    <img src="https://shields.io277-gold?style=for-the-badge&logo=github&logoColor=white&labelColor=161b22" alt="Total Stars" />
+    <img src="https://shields.io" alt="Total Stars" />
   </a>
   <a href="https://github.com">
-    <img src="https://shields.io28-58a6ff?style=for-the-badge&logo=git&logoColor=white&labelColor=161b22" alt="Public Repos" />
+    <img src="https://shields.io" alt="Public Repos" />
   </a>
   <!-- STATS:END -->
 
