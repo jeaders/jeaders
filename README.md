@@ -1,13 +1,22 @@
-### `~/jeaders` — whoami
+<div align="center">
 
-<!-- STATS:START -->
-```json
-{
-  "user": "jeaders",
-  "stats": {
-    "total_stars": 277,
-    "public_repos": 28
-  }
-}
-```
-<!-- STATS:END -->
+  <!-- Banner animato stile terminale -->
+  <img src="https://demolab.com" alt="Typing SVG" />
+
+  <br/>
+
+  <!-- STATS:START -->
+  <a href="https://github.com">
+    <img src="https://shields.io" alt="Total Stars" />
+  </a>
+  <a href="https://github.com">
+    <img src="https://shields.io" alt="Public Repos" />
+  </a>
+  <!-- STATS:END -->
+
+  <br/><br/>
+
+  <!-- Card grafica delle statistiche di GitHub -->
+  <img src="https://vercel.app" alt="jeaders GitHub Stats" />
+
+</div>
