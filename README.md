@@ -1,5 +1,13 @@
-### Ciao, sono jeaders 👋
+### `~/jeaders` — whoami
 
 <!-- STATS:START -->
-⭐ **Stelle totali:** 277 | 📦 **Repository pubblici:** 28
+```json
+{
+  "user": "jeaders",
+  "stats": {
+    "total_stars": 277,
+    "public_repos": 28
+  }
+}
+```
 <!-- STATS:END -->
