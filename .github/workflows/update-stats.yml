@@ -32,7 +32,20 @@ jobs:
           end = "<!-- STATS:END -->"
           stars = os.environ["STARS"]
           repos = os.environ["REPOS"]
-          new_block = f"{start}\\n⭐ **Stelle totali:** {stars} | 📦 **Repository pubblici:** {repos}\\n{end}"
+          
+          new_block = (
+              f"{start}\\n"
+              f"```json\\n"
+              f"{{\\n"
+              f"  \\"user\\": \\"jeaders\\",\\n"
+              f"  \\"stats\\": {{\\n"
+              f"    \\"total_stars\\": {stars},\\n"
+              f"    \\"public_repos\\": {repos}\\n"
+              f"  }}\\n"
+              f"}}\\n"
+              f"```\\n"
+              f"{end}"
+          )
 
           updated = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", new_block, content, flags=re.DOTALL)
 
@@ -47,4 +60,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna statistiche" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update profile stats" && git push)
