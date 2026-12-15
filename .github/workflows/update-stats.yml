@@ -18,23 +18,29 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          STARS=$(gh api users/jeaders/repos --paginate --jq '[.[].stargazers_count] | add // 0')
-          REPOS=$(gh api users/jeaders --jq '.public_repos')
+          export STARS=$(gh api users/jeaders/repos --paginate --jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0')
+          export REPOS=$(gh api users/jeaders --jq '.public_repos')
 
-          python3 -c "
-          import re
-          with open('README.md', 'r', encoding='utf-8') as f:
+          python3 -c '
+          import os, re, textwrap
+
+          code = textwrap.dedent("""
+          with open("README.md", "r", encoding="utf-8") as f:
               content = f.read()
 
-          start = '<!-- STATS:START -->'
-          end = '<!-- STATS:END -->'
-          new_block = f'{start}\n⭐ **Stelle totali:** $STARS | 📦 **Repository pubblici:** $REPOS\n{end}'
+          start = "<!-- STATS:START -->"
+          end = "<!-- STATS:END -->"
+          stars = os.environ["STARS"]
+          repos = os.environ["REPOS"]
+          new_block = f"{start}\\n⭐ **Stelle totali:** {stars} | 📦 **Repository pubblici:** {repos}\\n{end}"
 
-          updated = re.sub(f'{re.escape(start)}.*?{re.escape(end)}', new_block, content, flags=re.DOTALL)
+          updated = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", new_block, content, flags=re.DOTALL)
 
-          with open('README.md', 'w', encoding='utf-8') as f:
+          with open("README.md", "w", encoding="utf-8") as f:
               f.write(updated)
-          "
+          """)
+          exec(code)
+          '
 
       - name: Salva modifiche
         run: |
