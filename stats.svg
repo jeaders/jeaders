@@ -18,7 +18,7 @@
 
   <rect x="30" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <text x="112" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">TOTAL STARS</text>
-  <text x="112" y="146" text-anchor="middle" fill="#e3b341" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">★ 277</text>
+  <text x="112" y="146" text-anchor="middle" fill="#e3b341" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="26" font-weight="bold">★ 278</text>
 
   <rect x="217" y="88" width="165" height="75" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <text x="299" y="113" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12" font-weight="600">PUBLIC REPOS</text>
